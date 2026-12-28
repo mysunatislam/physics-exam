@@ -10,7 +10,7 @@
   <div id="entry" hidden>
     <ul class="rules">
       <li><b>One answer per question.</b> The first option you tap is final and cannot be changed.</li>
-      <li><b>One attempt.</b> The exam cannot be opened a second time.</li>
+      <li id="tryrule"></li>
       <li><b>Do not leave this page.</b> If you close it, refresh it, lock the screen, answer a call or open another tab or app, your exam is submitted at once.</li>
       <li>You may skip a question and come back to it.</li>
       <li id="negrule"></li>
@@ -18,7 +18,7 @@
     <p class="warn">Before you start: charge the phone or plug it in, turn on Do Not Disturb, and close other apps.</p>
     <p class="warn" id="inapp" hidden>This page is open inside another app. Open the link in Chrome or Safari before you start.</p>
     <form id="form" autocomplete="off">
-      <label>Your name<input id="name" required maxlength="60"></label>
+      <label>Your full name<input id="name" required maxlength="60"></label>
       <label>Access code from your teacher<input id="code" required maxlength="30" autocapitalize="characters" spellcheck="false"></label>
       <p class="msg" id="msg" role="alert"></p>
       <button class="main" id="go">Start the exam</button>

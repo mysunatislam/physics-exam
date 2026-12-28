@@ -2,11 +2,12 @@
 // Wording. A page in another language sets window.T before this file loads.
 const T = Object.assign({
   abc: 'abcd', num: String,
-  used: 'This exam has already been taken. It can be taken only once.', running: 'This exam has already been started. It cannot be opened again.', closed: 'This exam is not open yet. Ask your teacher.',
+  closed: 'This exam is not open yet. Ask your teacher.',
   facts: i => `<span><b>${i.count}</b> questions</span><span><b>${i.minutes}</b> minutes</span><span><b>+1</b> for each correct answer</span>`,
   neg: n => n ? `Each wrong answer loses ${n} mark. A blank answer loses nothing.` : 'There is no penalty for a wrong answer.',
+  tries: n => n > 1 ? `<b>${n} attempts for each student.</b> Leaving or submitting ends an attempt.` : '<b>One attempt for each student.</b> After you leave or submit, you cannot start again.',
   retry: 'Could not reach the exam server. Trying again…', starting: 'Starting…', start: 'Start the exam', nonet: 'No connection. Check the internet and press Start again.',
-  errs: { code: 'That access code is not right. Check it with your teacher.', locked: 'Too many wrong codes. Wait 10 minutes, then try again.', used: 'This exam has already been taken.', closed: 'This exam is not open.' }, failed: 'Could not start. Try again.',
+  errs: { code: 'That access code is not right. Check it with your teacher.', locked: 'Too many wrong codes. Wait 10 minutes, then try again.', used: 'This name has already taken the exam. If it was not you, write your full name, or ask your teacher.', closed: 'This exam is not open.' }, failed: 'Could not start. Try again.',
   count: (n, t) => `${n} of ${t} answered`, qlabel: (n, a) => `Question ${n}, ${a ? 'answered' : 'not answered'}`, where: (n, t) => `<b>Question ${n}</b> of ${t}`, final: a => `Answer (${a}) is final.`,
   sure: 'Submit now?', blank: n => n ? `${n} question${n > 1 ? 's are' : ' is'} still blank.` : 'You have answered every question.', noreturn: 'You cannot return to the exam after submitting.', stay: 'Keep working', submit: 'Submit the exam',
   back: 'Return to the exam', outside: 'You clicked outside the exam. It will be submitted in', secs: n => n + ' s', now: 'Return now',
@@ -29,7 +30,7 @@ async function gate() {
     if (!i.ok) throw 0;
     if (i.state !== 'open') { $('facts').textContent = T[i.state]; return; }
     $('facts').innerHTML = T.facts(i);
-    $('negrule').textContent = T.neg(i.neg);
+    $('negrule').textContent = T.neg(i.neg); $('tryrule').innerHTML = T.tries(i.tries);
     $('inapp').hidden = !/FBAN|FBAV|FB_IAB|Instagram|Line\//.test(navigator.userAgent);
     $('entry').hidden = false; return;
   } catch { $('facts').textContent = T.retry; await wait(4000); }

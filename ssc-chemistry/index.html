@@ -10,7 +10,7 @@
   <div id="entry" hidden>
     <ul class="rules">
       <li><b>প্রতি প্রশ্নে একবারই উত্তর।</b> প্রথমে যে উত্তরে চাপ দেবে সেটিই চূড়ান্ত, আর বদলানো যাবে না।</li>
-      <li><b>একবারই সুযোগ।</b> পরীক্ষাটি দ্বিতীয়বার খোলা যাবে না।</li>
+      <li id="tryrule"></li>
       <li><b>এই পাতা ছেড়ে যেয়ো না।</b> পাতা বন্ধ বা রিফ্রেশ করলে, স্ক্রিন লক করলে, ফোন ধরলে কিংবা অন্য ট্যাব বা অ্যাপ খুললে সাথে সাথে পরীক্ষা জমা হয়ে যাবে।</li>
       <li>কোনো প্রশ্ন বাদ দিয়ে পরে আবার ফিরে আসতে পারবে।</li>
       <li id="negrule"></li>
@@ -18,7 +18,7 @@
     <p class="warn">শুরুর আগে ফোন চার্জে দাও, Do Not Disturb চালু করো এবং অন্য সব অ্যাপ বন্ধ করো।</p>
     <p class="warn" id="inapp" hidden>পাতাটি অন্য অ্যাপের ভেতরে খোলা আছে। শুরুর আগে লিংকটি Chrome বা Safari-তে খোলো।</p>
     <form id="form" autocomplete="off">
-      <label>তোমার নাম<input id="name" required maxlength="60"></label>
+      <label>তোমার পুরো নাম<input id="name" required maxlength="60"></label>
       <label>শিক্ষকের দেওয়া অ্যাক্সেস কোড<input id="code" required maxlength="30" autocapitalize="characters" spellcheck="false"></label>
       <p class="msg" id="msg" role="alert"></p>
       <button class="main" id="go">পরীক্ষা শুরু করো</button>
