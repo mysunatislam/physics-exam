@@ -18,7 +18,7 @@ function draw(r) {
   const a = r.marks.all, pc = x => Math.round(100 * x.score / x.n), lv = { S: 'Standard', M: 'Medium', T: 'Tough' };
   const row = (n, x) => `<tr class="${pc(x) < 50 ? 'weak' : ''}"><td>${n}</td><td class="n">${x.n}</td><td class="n">${x.right}</td><td class="n">${x.wrong}</td><td class="n">${x.blank}</td><td class="n">${x.score}</td><td class="n">${pc(x)}%</td></tr>`;
   const head = '<thead><tr><th></th><th class="n">Qs</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Blank</th><th class="n">Score</th><th class="n">%</th></tr></thead>';
-  o.innerHTML = `<h2>${esc(r.name)}</h2><p class="big">${a.score} / ${a.n}</p><p>${a.right} correct, ${a.wrong} wrong (−${r.neg} each), ${a.blank} blank.</p>
+  o.innerHTML = `<h2>${esc(r.name)}</h2><p class="big">${a.score} / ${a.n}</p><p>${a.right} correct, ${a.wrong} wrong${r.neg ? ` (−${r.neg} each)` : ""}, ${a.blank} blank.</p>
   <p>Started ${when(r.started)}, finished ${when(r.finished)}.<br>How it ended: <b>${esc(r.why)}</b>.<br>Clicked outside the exam window: ${r.away} time${r.away === 1 ? '' : 's'}.</p>
   <h2>By chapter</h2><p>Shaded rows are below 50%. Revise those first.</p><div class="scroll"><table>${head}<tbody>${Object.keys(r.marks.ch).map(c => row(`${c}. ${r.chapters[c]}`, r.marks.ch[c])).join('')}</tbody></table></div>
   <h2>By difficulty</h2><div class="scroll"><table>${head}<tbody>${['S', 'M', 'T'].map(l => row(lv[l], r.marks.lv[l])).join('')}</tbody></table></div>
