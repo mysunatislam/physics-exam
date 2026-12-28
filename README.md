@@ -1,5 +1,8 @@
-# Physics 2nd Paper online exam
+# Online exams
 
-Exam page for HSC Physics 2nd Paper (English version). Questions, answers and results are kept on a private server, not in this repository.
+- HSC Physics 2nd Paper (English version): `/`
+- SSC Chemistry, organic (Bangla version): `/ssc-chemistry/`
 
-Math rendering: KaTeX (MIT). Typeface: Atkinson Hyperlegible (OFL).
+ Questions, answers and results are kept on a private server, not in this repository.
+
+Math rendering: KaTeX (MIT). Typeface: Atkinson Hyperlegible and Hind Siliguri (OFL).

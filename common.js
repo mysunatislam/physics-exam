@@ -3,7 +3,7 @@ const tex = t => t.replace(/\\\(([\s\S]*?)\\\)/g, (_, m) => katex.renderToString
 // text/plain keeps this a "simple" request, which Google Apps Script accepts from another site
 async function api(body, ms = 40000) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  try { const r = await fetch(window.EXAM_API, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', signal: c.signal });
+  try { const r = await fetch(window.EXAM_API, { method: 'POST', body: JSON.stringify({ exam: window.EXAM || 'physics', ...body }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', signal: c.signal });
     const j = await r.json(); if (j.err === 'busy') throw new Error('busy'); return j; } finally { clearTimeout(t); }
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));

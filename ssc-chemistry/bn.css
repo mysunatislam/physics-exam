@@ -1,0 +1,5 @@
+@font-face{font-family:Hind;src:url(../fonts/hs400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:Hind;src:url(../fonts/hs700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+body{font-family:Hind,Atkinson,"Nirmala UI",system-ui,sans-serif;line-height:1.6}
+sub,sup{font-size:.72em;line-height:0}.f{white-space:nowrap}
+.grid button{font-size:1rem}
